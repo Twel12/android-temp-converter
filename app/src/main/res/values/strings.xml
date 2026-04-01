@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">ThermoConvert</string>
+    <string name="screen_title_converter">Temperature Converter</string>
+    <string name="input_hint_temperature">Enter temperature</string>
+    <string name="button_convert">CONVERT</string>
+    <string name="result_title">Conversion Result</string>
+    <string name="label_input_value">Input value</string>
+    <string name="label_celsius">Celsius</string>
+    <string name="label_fahrenheit">Fahrenheit</string>
+    <string name="label_kelvin">Kelvin</string>
+    <string name="option_celsius">Celsius (°C)</string>
+    <string name="option_fahrenheit">Fahrenheit (°F)</string>
+    <string name="option_kelvin">Kelvin (K)</string>
+    <string name="error_input_empty">Input field cannot be empty!</string>
+    <string name="error_unit_not_selected">You must select a temperature unit!</string>
+    <string name="error_negative_kelvin">Temperature in Kelvin cannot be negative!</string>
 </resources>

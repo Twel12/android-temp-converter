@@ -1,4 +1,4 @@
-package com.shivansh.conversion
+package com.shivansh.conversion.ui.result
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -17,17 +17,21 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.shivansh.conversion.R
 import com.shivansh.conversion.domain.converter.TemperatureConverter
 import com.shivansh.conversion.domain.model.ConversionResult
 import com.shivansh.conversion.domain.model.TemperatureUnit
-import com.shivansh.conversion.ui.system.applyLightStatusBar
+import com.shivansh.conversion.ui.system.applyStatusBarIconStyle
+
+private data class DisplayLine(val label: String, val value: String, val unit: TemperatureUnit)
 
 class ResultActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        applyLightStatusBar()
+        applyStatusBarIconStyle()
 
         val inputValue = intent.getDoubleExtra(EXTRA_INPUT_VALUE, 0.0)
         val unitName = intent.getStringExtra(EXTRA_UNIT) ?: TemperatureUnit.CELSIUS.name
@@ -49,11 +53,22 @@ class ResultActivity : ComponentActivity() {
 
 @Composable
 fun ResultScreen(result: ConversionResult) {
-    data class DisplayLine(val label: String, val value: String, val unit: TemperatureUnit)
     val convertedLines = listOf(
-        DisplayLine("Celsius", "${TemperatureConverter.format(result.celsius)} ${TemperatureUnit.CELSIUS.symbol}", TemperatureUnit.CELSIUS),
-        DisplayLine("Fahrenheit", "${TemperatureConverter.format(result.fahrenheit)} ${TemperatureUnit.FAHRENHEIT.symbol}", TemperatureUnit.FAHRENHEIT),
-        DisplayLine("Kelvin", "${TemperatureConverter.format(result.kelvin)} ${TemperatureUnit.KELVIN.symbol}", TemperatureUnit.KELVIN)
+        DisplayLine(
+            label = stringResource(R.string.label_celsius),
+            value = "${TemperatureConverter.format(result.celsius)} ${TemperatureUnit.CELSIUS.symbol}",
+            unit = TemperatureUnit.CELSIUS
+        ),
+        DisplayLine(
+            label = stringResource(R.string.label_fahrenheit),
+            value = "${TemperatureConverter.format(result.fahrenheit)} ${TemperatureUnit.FAHRENHEIT.symbol}",
+            unit = TemperatureUnit.FAHRENHEIT
+        ),
+        DisplayLine(
+            label = stringResource(R.string.label_kelvin),
+            value = "${TemperatureConverter.format(result.kelvin)} ${TemperatureUnit.KELVIN.symbol}",
+            unit = TemperatureUnit.KELVIN
+        )
     ).filter { it.unit != result.inputUnit }
 
     Column(
@@ -64,13 +79,13 @@ fun ResultScreen(result: ConversionResult) {
     ) {
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Conversion Result",
+            text = stringResource(R.string.result_title),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.SemiBold
         )
         HorizontalDivider()
         ResultRow(
-            label = "Input value",
+            label = stringResource(R.string.label_input_value),
             value = "${TemperatureConverter.format(result.inputValue)} ${result.inputUnit.symbol}"
         )
         convertedLines.forEach { line ->

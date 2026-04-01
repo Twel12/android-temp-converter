@@ -1,10 +1,10 @@
 package com.shivansh.conversion.ui.system
 
 import android.app.Activity
-import android.graphics.Color
 import androidx.core.view.WindowCompat
 
-fun Activity.applyLightStatusBar() {
-    window.statusBarColor = Color.WHITE
-    WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
+fun Activity.applyStatusBarIconStyle() {
+    val nightModeFlags = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK
+    val isDarkMode = nightModeFlags == android.content.res.Configuration.UI_MODE_NIGHT_YES
+    WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = !isDarkMode
 }

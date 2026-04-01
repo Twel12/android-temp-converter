@@ -12,10 +12,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ThermoConvert">
         <activity
-            android:name=".ResultActivity"
+            android:name=".ui.result.ResultActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.main.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
