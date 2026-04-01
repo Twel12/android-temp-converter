@@ -1,5 +1,8 @@
 package com.shivansh.conversion
 
+import com.shivansh.conversion.domain.converter.TemperatureConverter
+import com.shivansh.conversion.domain.model.TemperatureUnit
+import com.shivansh.conversion.domain.validation.InputValidator
 import org.junit.Assert.*
 import org.junit.Test
 
